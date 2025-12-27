@@ -3,5 +3,41 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
+    "bankular": {
+      "projectType": "library",
+      "root": "projects/bankular",
+      "sourceRoot": "projects/bankular/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/bankular/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/bankular/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/bankular/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/bankular/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
   }
 }
